@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uttkarsh | Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header>
+        <div class="nav-bar">
+            <h2 class="logo">Uttkarsh<span>.dev</span></h2>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Hi, I am <span class="name">Uttkarsh</span></h1>
+            <p class="tagline">B.Tech 1st Year Computer Science & Engineering Student</p>
+            <p class="sub-text">Learning Web Development, Git, and AWS Cloud Foundations.</p>
+            <div class="btn-group">
+                <a href="#projects" class="btn primary-btn">View Projects</a>
+                <a href="#contact" class="btn secondary-btn">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="card">
+                <p>Hello! I am a first-year student pursuing B.Tech in Computer Science and Engineering. I am enthusiastic about learning how the web works, building clean websites using HTML, CSS, and JavaScript, and understanding how cloud platforms like Amazon Web Services (AWS) host applications.</p>
+                <br>
+                <p>When I am not coding, I enjoy solving aptitude problems, exploring Linux commands, and reading about emerging cloud computing technologies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section light-bg">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Frontend</h3>
+                    <ul>
+                        <li>HTML5 & Semantic Elements</li>
+                        <li>CSS3, Flexbox & Grid</li>
+                        <li>JavaScript (DOM Manipulation)</li>
+                        <li>Responsive Web Layouts</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Tools & Version Control</h3>
+                    <ul>
+                        <li>Git & GitHub</li>
+                        <li>VS Code Editor</li>
+                        <li>Chrome DevTools</li>
+                        <li>Command Prompt / PowerShell</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Cloud & Fundamentals</h3>
+                    <ul>
+                        <li>Amazon S3 Static Hosting</li>
+                        <li>Amazon EC2 Linux Basics</li>
+                        <li>C & C++ Programming</li>
+                        <li>Basic Networking & HTTP</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+        <div class="container">
+            <h2 class="section-title">Education & Milestones</h2>
+            <div class="card">
+                <h3>B.Tech in Computer Science and Engineering</h3>
+                <p class="meta">2024 - 2028 | 1st Year</p>
+                <p>Coursework includes Problem Solving through C, Web Designing with Cloud Foundations, Mathematics, and Digital Electronics.</p>
+                <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ddd;">
+                <h3>Senior Secondary School (12th Grade)</h3>
+                <p class="meta">CBSE Board | PCM</p>
+                <p>Scored good grades in Mathematics and Computer Science.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="section light-bg">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="grid-3">
+                <div class="card project-box">
+                    <h3>Student Registration Form</h3>
+                    <p>Interactive web form with client-side validation for mobile, email, and password matching.</p>
+                    <span class="tag">HTML / CSS / JS</span>
+                </div>
+                <div class="card project-box">
+                    <h3>Online Quiz Application</h3>
+                    <p>Computer science quiz featuring score calculation, timer, and answer review.</p>
+                    <span class="tag">JavaScript</span>
+                </div>
+                <div class="card project-box">
+                    <h3>Student Expense Calculator</h3>
+                    <p>Track daily allowance, calculate total expenses, and manage savings with category tags.</p>
+                    <span class="tag">DOM Logic</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-box">
+                <div class="contact-details">
+                    <h3>Get In Touch</h3>
+                    <p>Feel free to reach out for study discussions or project collaborations.</p>
+                    <p><strong>GitHub:</strong> <a href="https://github.com/Uttkarsh01-ui" target="_blank">github.com/Uttkarsh01-ui</a></p>
+                    <p><strong>Email:</strong> student.uttkarsh@example.com</p>
+                    <p><strong>Location:</strong> University Campus, India</p>
+                </div>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-row">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" placeholder="Your Name">
+                        <span class="error" id="nameErr"></span>
+                    </div>
+                    <div class="form-row">
+                        <label for="email">Email:</label>
+                        <input type="text" id="email" placeholder="Your Email">
+                        <span class="error" id="emailErr"></span>
+                    </div>
+                    <div class="form-row">
+                        <label for="msg">Message:</label>
+                        <textarea id="msg" rows="4" placeholder="Your Message"></textarea>
+                        <span class="error" id="msgErr"></span>
+                    </div>
+                    <button type="submit" class="btn primary-btn">Send Message</button>
+                    <div id="statusMsg" class="success-alert"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Uttkarsh. B.Tech Web Designing Project. Hosted on Amazon S3.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

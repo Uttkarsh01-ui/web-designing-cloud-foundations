@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <header>
+            <h2>Student Monthly Expense Calculator</h2>
+            <p>Track your daily pocket money, meals, books, and savings</p>
+        </header>
+
+        <!-- Budget Overview Cards -->
+        <div class="summary-cards">
+            <div class="card stat-card">
+                <h4>Total Budget</h4>
+                <div class="stat-value">Rs. <span id="budgetDisplay">5000</span></div>
+                <div class="budget-input-row">
+                    <input type="number" id="newBudgetInput" placeholder="Set Budget (Rs.)">
+                    <button id="setBudgetBtn">Update</button>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <h4>Total Spent</h4>
+                <div class="stat-value spent">Rs. <span id="totalSpentDisplay">0</span></div>
+            </div>
+            <div class="card stat-card">
+                <h4>Remaining Balance</h4>
+                <div class="stat-value balance">Rs. <span id="balanceDisplay">5000</span></div>
+            </div>
+        </div>
+
+        <!-- Expense Input Form -->
+        <div class="card form-card">
+            <h3>Add New Expense</h3>
+            <form id="expenseForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="expenseName">Expense Title</label>
+                        <input type="text" id="expenseName" placeholder="e.g. Canteen Lunch, Bus Pass">
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseAmount">Amount (Rs.)</label>
+                        <input type="number" id="expenseAmount" placeholder="e.g. 150">
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseCategory">Category</label>
+                        <select id="expenseCategory">
+                            <option value="Food & Canteen">Food & Canteen</option>
+                            <option value="Books & Stationery">Books & Stationery</option>
+                            <option value="Travel & Commute">Travel & Commute</option>
+                            <option value="Hostel & Bills">Hostel & Bills</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="add-btn">Add Expense</button>
+            </form>
+        </div>
+
+        <!-- Expense List Table -->
+        <div class="card list-card">
+            <h3>Expense History</h3>
+            <div class="table-wrapper">
+                <table id="expenseTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenseListBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+                <p id="emptyMsg" class="empty-msg">No expenses recorded yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

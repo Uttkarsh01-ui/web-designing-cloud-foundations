@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <!-- Quiz Header -->
+        <div class="quiz-header">
+            <h2>B.Tech CSE - Computer Fundamentals Quiz</h2>
+            <p>Test your knowledge of Web Basics and Cloud Computing</p>
+            <div class="progress-bar">
+                <span id="questionCount">Question 1 of 5</span>
+                <span id="scoreBadge">Score: 0</span>
+            </div>
+        </div>
+
+        <!-- Question Body -->
+        <div id="quizBody" class="quiz-body">
+            <h3 id="questionText">Loading question...</h3>
+            <div id="optionsContainer" class="options-container">
+                <!-- Options injected by JS -->
+            </div>
+            <div id="feedback" class="feedback-msg"></div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="quiz-footer">
+            <button id="prevBtn" class="nav-btn">Previous</button>
+            <button id="nextBtn" class="nav-btn">Next</button>
+            <button id="submitBtn" class="submit-btn" style="display:none;">Submit Quiz</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="result-screen" style="display:none;">
+            <h3>Quiz Completed!</h3>
+            <p class="final-score" id="finalScoreText"></p>
+            <p id="gradeRemark"></p>
+            <button id="restartBtn" class="restart-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
