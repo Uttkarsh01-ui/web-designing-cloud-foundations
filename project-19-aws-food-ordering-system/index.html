@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Food Express - Cloud Food Ordering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <h2>Campus Food Express</h2>
+        <p>Hostel Delivery System | AWS EC2 & RDS Backend</p>
+    </header>
+
+    <main class="container layout">
+        <!-- Menu -->
+        <section class="menu-box">
+            <h3>Canteen & Cafe Menu</h3>
+            <div id="foodList" class="food-cards-grid">
+                <!-- Food items injected here -->
+            </div>
+        </section>
+
+        <!-- Order Form & Cart -->
+        <aside class="checkout-box">
+            <h3>Delivery Order Details</h3>
+            <form id="foodOrderForm">
+                <div class="field">
+                    <label>Student Name *</label>
+                    <input type="text" id="custName" placeholder="Full name" required>
+                </div>
+                <div class="field">
+                    <label>Hostel Block & Room No. *</label>
+                    <input type="text" id="custRoom" placeholder="e.g. Block A, Room 304" required>
+                </div>
+                <div class="field">
+                    <label>Mobile Number *</label>
+                    <input type="tel" id="custPhone" placeholder="10-digit mobile" required>
+                </div>
+
+                <h4>Selected Items:</h4>
+                <div id="orderItemsSummary" class="order-items-box">
+                    <p style="color:#94a3b8; font-size:0.85rem;">No items added yet. Click + on menu.</p>
+                </div>
+
+                <div class="total-row">
+                    <span>Total Amount:</span>
+                    <strong>Rs. <span id="foodTotalAmount">0</span></strong>
+                </div>
+
+                <button type="submit" id="placeOrderBtn" class="btn-order" disabled>Place Food Order</button>
+            </form>
+
+            <div id="confirmedOrderBox" class="confirmed-box" style="display:none;"></div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Online Examination System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="exam-header">
+        <h1>College Online Examination Portal</h1>
+        <div id="examMeta" class="exam-meta" style="display:none;">
+            <span>Student: <strong id="dispStudentName"></strong></span>
+            <span class="timer-badge">Time Left: <strong id="timerText">10:00</strong></span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="card login-card">
+            <h2>Student Exam Login</h2>
+            <p>Please enter your credentials to start your 10-minute online assessment.</p>
+            <form id="loginForm">
+                <div class="field">
+                    <label>Roll Number *</label>
+                    <input type="text" id="examRoll" placeholder="e.g. 24CSE01" required>
+                </div>
+                <div class="field">
+                    <label>Password *</label>
+                    <input type="password" id="examPass" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="start-btn">Start Examination</button>
+            </form>
+        </div>
+
+        <!-- Examination Question Screen -->
+        <div id="examScreen" class="card exam-card" style="display:none;">
+            <div class="question-header">
+                <h3 id="qNumText">Question 1 of 5</h3>
+                <span class="subject-badge">Web & Cloud Basics</span>
+            </div>
+            <p id="qText" class="q-content">Loading...</p>
+
+            <div id="optionsContainer" class="options-group">
+                <!-- Injected by JS -->
+            </div>
+
+            <div class="exam-nav">
+                <button id="prevQBtn" class="nav-btn">Previous</button>
+                <button id="nextQBtn" class="nav-btn">Next</button>
+                <button id="submitExamBtn" class="submit-exam-btn">Submit Examination</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultScreen" class="card result-card" style="display:none;">
+            <h2>Examination Result Sheet</h2>
+            <div class="score-box">
+                <p>Marks Obtained: <strong id="scoreMarks"></strong></p>
+                <p>Percentage: <strong id="scorePct"></strong></p>
+                <p id="passFailRemark"></p>
+            </div>
+            <button onclick="location.reload()" class="start-btn">Take Another Test</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

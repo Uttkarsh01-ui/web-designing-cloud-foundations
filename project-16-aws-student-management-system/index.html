@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System (SMS)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <h2>Student Management System (SMS)</h2>
+        <span class="badge-db">AWS RDS MySQL Connected</span>
+    </header>
+
+    <main class="container">
+        <!-- Add Student Form -->
+        <div class="card">
+            <h3 id="formTitle">Add New Student</h3>
+            <form id="studentForm">
+                <input type="hidden" id="editIndex" value="-1">
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Roll Number *</label>
+                        <input type="text" id="roll" placeholder="e.g. 24CSE101" required>
+                    </div>
+                    <div class="field">
+                        <label>Full Name *</label>
+                        <input type="text" id="name" placeholder="Student Name" required>
+                    </div>
+                    <div class="field">
+                        <label>Branch / Dept *</label>
+                        <select id="branch">
+                            <option value="CSE">Computer Science & Engg</option>
+                            <option value="IT">Information Tech</option>
+                            <option value="ECE">Electronics & Comm</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Email Address *</label>
+                        <input type="email" id="email" placeholder="student@college.edu" required>
+                    </div>
+                    <div class="field">
+                        <label>CGPA *</label>
+                        <input type="number" id="cgpa" step="0.01" min="0" max="10" placeholder="e.g. 8.75" required>
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button type="submit" id="saveBtn" class="btn btn-primary">Save Student Record</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary" style="display:none;">Cancel Edit</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Search & Records Table -->
+        <div class="card">
+            <div class="search-bar-row">
+                <h3>Registered Students Directory</h3>
+                <input type="text" id="searchInput" placeholder="Search by name, roll no, or branch...">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Branch</th>
+                            <th>Email</th>
+                            <th>CGPA</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

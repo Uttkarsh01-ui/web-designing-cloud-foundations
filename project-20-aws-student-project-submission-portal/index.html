@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud-Based Student Project Submission Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="portal-header">
+        <h1>Cloud-Based Project Submission Portal</h1>
+        <p>B.Tech Coursework Upload System | AWS S3, EC2 & RDS Integrated</p>
+    </header>
+
+    <main class="container">
+        <!-- Student Upload Section -->
+        <div class="card">
+            <h2>Submit Course Project</h2>
+            <p style="color:#64748b; font-size:0.9rem; margin-bottom:15px;">Upload project zip archive, project title, and GitHub repo link for faculty evaluation.</p>
+            <form id="submissionForm">
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Student Roll Number *</label>
+                        <input type="text" id="subRoll" placeholder="e.g. 24CSE01" required>
+                    </div>
+                    <div class="field">
+                        <label>Student Full Name *</label>
+                        <input type="text" id="subName" placeholder="e.g. Uttkarsh" required>
+                    </div>
+                    <div class="field">
+                        <label>Subject / Course *</label>
+                        <select id="subCourse" required>
+                            <option value="Web Designing with Cloud Foundations">Web Designing with Cloud Foundations</option>
+                            <option value="Problem Solving & C Programming">Problem Solving & C Programming</option>
+                            <option value="Cloud Foundations Lab">Cloud Foundations Lab</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Project Title *</label>
+                        <input type="text" id="subTitle" placeholder="e.g. Personal Portfolio Website" required>
+                    </div>
+                    <div class="field">
+                        <label>GitHub Repository URL *</label>
+                        <input type="url" id="subGithub" placeholder="https://github.com/..." required>
+                    </div>
+                    <div class="field">
+                        <label>Project File Archive (.zip, max 25MB) *</label>
+                        <input type="file" id="subFile" accept=".zip,.tar,.gz" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Upload Project to AWS S3 & Submit</button>
+            </form>
+            <div id="uploadAlert" class="upload-alert" style="display:none;"></div>
+        </div>
+
+        <!-- Faculty Evaluation Dashboard -->
+        <div class="card faculty-box">
+            <h3>Faculty Review & Marks Dashboard</h3>
+            <p style="color:#64748b; font-size:0.88rem; margin-bottom:12px;">Submitted student assignments stored in Amazon RDS metadata table:</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student</th>
+                            <th>Project Title</th>
+                            <th>GitHub Link</th>
+                            <th>Status</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissionsTableBody">
+                        <!-- Injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
