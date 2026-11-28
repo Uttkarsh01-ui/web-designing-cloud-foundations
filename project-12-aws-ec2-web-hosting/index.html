@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS EC2 Linux Web Server</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="server-header">
+        <h1>Amazon EC2 Virtual Web Server</h1>
+        <p>B.Tech Cloud Foundations Lab - Project 12</p>
+    </header>
+
+    <main class="container">
+        <!-- Server Status Card -->
+        <section class="card server-status">
+            <h2>Web Server Status: <span class="status-online">ONLINE</span></h2>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <span class="label">Cloud Provider</span>
+                    <span class="val">Amazon Web Services (AWS)</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Compute Service</span>
+                    <span class="val">Amazon EC2 (t2.micro / t3.micro)</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Operating System</span>
+                    <span class="val">Ubuntu 22.04 LTS / Amazon Linux 2</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Web Server</span>
+                    <span class="val">Nginx 1.18 (Port 80)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Linux Deployment Commands -->
+        <section class="card">
+            <h3>EC2 Linux Terminal Setup Commands</h3>
+            <p>Run these commands after connecting to the instance via SSH:</p>
+            <pre class="code-box">
+# 1. Update package lists
+sudo apt update -y
+
+# 2. Install Nginx web server
+sudo apt install nginx -y
+
+# 3. Start and enable Nginx service
+sudo systemctl start nginx
+sudo systemctl enable nginx
+
+# 4. Clone or copy website code to web root
+sudo git clone https://github.com/Uttkarsh01-ui/aws-ec2-web-hosting.git /var/www/html/mysite
+sudo cp -r /var/www/html/mysite/* /var/www/html/
+
+# 5. Verify service status
+sudo systemctl status nginx
+            </pre>
+        </section>
+
+        <!-- Security Group Info -->
+        <section class="card">
+            <h3>AWS EC2 Security Group Inbound Rules</h3>
+            <table class="sg-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Protocol</th>
+                        <th>Port Range</th>
+                        <th>Source</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SSH</td>
+                        <td>TCP</td>
+                        <td>22</td>
+                        <td>My IP (e.g. x.x.x.x/32)</td>
+                        <td>Secure remote admin access</td>
+                    </tr>
+                    <tr>
+                        <td>HTTP</td>
+                        <td>TCP</td>
+                        <td>80</td>
+                        <td>0.0.0.0/0</td>
+                        <td>Public web traffic for visitors</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Uttkarsh - B.Tech Cloud Foundations EC2 Project</p>
+    </footer>
+</body>
+</html>

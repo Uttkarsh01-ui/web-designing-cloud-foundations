@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS S3 Static Web Hosting Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Amazon S3 Static Website Hosting</h1>
+            <p>B.Tech Cloud Foundations Lab - Project 11</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Welcome to My S3 Hosted Static Website</h2>
+            <p>This web page demonstrates how Amazon Simple Storage Service (Amazon S3) is configured as a cost-effective, highly available static web server without requiring an EC2 virtual machine.</p>
+            <div class="s3-badge">Hosted via Amazon S3 Object Storage</div>
+        </section>
+
+        <!-- S3 Architecture Steps -->
+        <section class="card">
+            <h3>Key Configuration Steps for S3 Static Hosting</h3>
+            <div class="steps-list">
+                <div class="step-item">
+                    <span class="step-num">1</span>
+                    <div>
+                        <h4>Create Unique Bucket</h4>
+                        <p>Bucket names must be globally unique across all AWS accounts (e.g. <code>btech-static-web-2024</code>).</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-num">2</span>
+                    <div>
+                        <h4>Configure Public Access Permissions</h4>
+                        <p>Turn off <em>Block all public access</em> and apply an open <code>s3:GetObject</code> bucket policy for read-only static assets.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-num">3</span>
+                    <div>
+                        <h4>Enable Static Website Hosting</h4>
+                        <p>In bucket properties, enable static web hosting and specify <code>index.html</code> as index document and <code>error.html</code> as error document.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-num">4</span>
+                    <div>
+                        <h4>Upload and Access via S3 Endpoint</h4>
+                        <p>Upload HTML, CSS, JS, and image files. Test the site using the regional endpoint URL.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Deployment Checklist -->
+        <section class="card">
+            <h3>Interactive S3 Deployment Checklist</h3>
+            <p style="color:#64748b; font-size:0.9rem; margin-bottom:12px;">Track your cloud deployment progress:</p>
+            <div class="checklist">
+                <label><input type="checkbox" onchange="updateProgress()"> AWS Account & IAM User logged in</label>
+                <label><input type="checkbox" onchange="updateProgress()"> S3 Bucket created with DNS-compliant name</label>
+                <label><input type="checkbox" onchange="updateProgress()"> Bucket Policy attached with GetObject permission</label>
+                <label><input type="checkbox" onchange="updateProgress()"> Static website hosting enabled in Properties</label>
+                <label><input type="checkbox" onchange="updateProgress()"> Source files uploaded (index.html, style.css, script.js)</label>
+                <label><input type="checkbox" onchange="updateProgress()"> Website endpoint URL tested in browser</label>
+            </div>
+            <div class="progress-box">
+                Status: <strong id="progressText">0 of 6 completed</strong>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Uttkarsh - AWS S3 Static Website Hosting Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

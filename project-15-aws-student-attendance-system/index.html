@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Student Attendance Management System</h1>
+        <p>B.Tech CSE - Section A Attendance Portal</p>
+    </header>
+
+    <main class="container">
+        <!-- Date Selection & Stats -->
+        <div class="top-panel card">
+            <div class="date-picker-group">
+                <label for="attendDate">Attendance Date:</label>
+                <input type="date" id="attendDate">
+            </div>
+            <div class="stats-group">
+                <span class="stat">Total Students: <strong id="totalCount">0</strong></span>
+                <span class="stat present">Present: <strong id="presentCount">0</strong></span>
+                <span class="stat absent">Absent: <strong id="absentCount">0</strong></span>
+                <span class="stat pct">Average Attendance: <strong id="overallPct">0%</strong></span>
+            </div>
+        </div>
+
+        <!-- Add Student Record -->
+        <div class="card add-student-card">
+            <h3>Add New Student to Roll List</h3>
+            <form id="addStudentForm" class="inline-form">
+                <input type="text" id="newRoll" placeholder="Roll No (e.g. 24CSE01)" required>
+                <input type="text" id="newName" placeholder="Student Full Name" required>
+                <button type="submit" class="btn-add">+ Add Student</button>
+            </form>
+        </div>
+
+        <!-- Attendance Sheet Table -->
+        <div class="card">
+            <div class="table-header-row">
+                <h3>Attendance Roll Sheet</h3>
+                <button id="saveAttendanceBtn" class="btn-save">Save Today's Attendance</button>
+            </div>
+            <div class="table-responsive">
+                <table id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>Roll Number</th>
+                            <th>Student Name</th>
+                            <th>Mark Status</th>
+                            <th>Attended / Total</th>
+                            <th>Attendance %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

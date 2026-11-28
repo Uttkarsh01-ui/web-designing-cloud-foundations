@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital College Notice Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="nb-header">
+        <h1>College Digital Notice Board</h1>
+        <p>Official Academic Circulars, Exam Notices & Placement Announcements</p>
+    </header>
+
+    <div class="container layout">
+        <!-- Filter Controls -->
+        <div class="filter-bar">
+            <span>Filter Category:</span>
+            <button class="cat-btn active" onclick="filterNotices('All')">All</button>
+            <button class="cat-btn" onclick="filterNotices('Academic')">Academic</button>
+            <button class="cat-btn" onclick="filterNotices('Examinations')">Examinations</button>
+            <button class="cat-btn" onclick="filterNotices('Placement')">Placement</button>
+            <button class="cat-btn" onclick="filterNotices('Holidays')">Holidays</button>
+        </div>
+
+        <!-- Notices Container -->
+        <div id="noticeContainer" class="notices-list">
+            <!-- Notices injected by JS -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

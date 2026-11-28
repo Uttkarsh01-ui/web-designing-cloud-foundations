@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Course & Faculty Feedback System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="feedback-app">
+        <header>
+            <h2>Student Feedback System</h2>
+            <p>Share your valuable feedback on course subjects, faculty teaching, and lab facilities.</p>
+        </header>
+
+        <form id="feedbackForm" class="feedback-form">
+            <div class="form-group">
+                <label for="studentName">Student Name (Optional / Anonymous)</label>
+                <input type="text" id="studentName" placeholder="Enter your name or leave blank for Anonymous">
+            </div>
+
+            <div class="form-group">
+                <label for="subjectSelect">Subject / Course *</label>
+                <select id="subjectSelect" required>
+                    <option value="">-- Choose Subject --</option>
+                    <option value="Web Designing with Cloud Foundations">Web Designing with Cloud Foundations</option>
+                    <option value="Problem Solving & C Programming">Problem Solving & C Programming</option>
+                    <option value="Computer Networks Lab">Computer Networks Lab</option>
+                    <option value="Engineering Mathematics">Engineering Mathematics</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Rating (1 to 5 Stars) *</label>
+                <div class="rating-stars">
+                    <label><input type="radio" name="rating" value="5" required> 5 - Excellent</label>
+                    <label><input type="radio" name="rating" value="4"> 4 - Very Good</label>
+                    <label><input type="radio" name="rating" value="3"> 3 - Good</label>
+                    <label><input type="radio" name="rating" value="2"> 2 - Fair</label>
+                    <label><input type="radio" name="rating" value="1"> 1 - Poor</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="comments">Comments & Suggestions *</label>
+                <textarea id="comments" rows="4" placeholder="Write specific suggestions to improve teaching or lab equipment..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+
+        <div id="feedbackResponse" class="response-box" style="display:none;"></div>
+
+        <!-- Recent Submissions List -->
+        <div class="recent-feedback-section">
+            <h3>Recent Student Feedback</h3>
+            <div id="feedbackList" class="feedback-list">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
