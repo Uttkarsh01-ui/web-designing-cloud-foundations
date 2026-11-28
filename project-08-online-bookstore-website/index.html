@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Bookstore - Buy Engineering Books</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Campus BookStore</h1>
+        <p>Textbooks, Reference Guides, and Notes for Engineering Students</p>
+    </header>
+
+    <div class="search-filter-bar container">
+        <input type="text" id="searchInput" placeholder="Search by book title or author...">
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Programming">Programming</option>
+            <option value="Cloud & Networks">Cloud & Networks</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Hardware">Hardware & Electronics</option>
+        </select>
+    </div>
+
+    <div class="container main-layout">
+        <!-- Catalog -->
+        <div class="catalog-area">
+            <h3 id="catalogHeading">Available Books</h3>
+            <div id="bookGrid" class="book-grid">
+                <!-- Book cards injected here -->
+            </div>
+            <p id="noBooksMsg" class="no-books" style="display:none;">No books found matching your search.</p>
+        </div>
+
+        <!-- Cart Panel -->
+        <aside class="cart-box">
+            <h3>Shopping Cart (<span id="cartCount">0</span>)</h3>
+            <div id="cartList" class="cart-items">
+                <p class="empty-note">Your cart is empty.</p>
+            </div>
+            <div class="cart-total-section">
+                <p>Total: <strong>Rs. <span id="cartTotalPrice">0</span></strong></p>
+                <button id="bookCheckoutBtn" class="btn-checkout" disabled>Proceed to Checkout</button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

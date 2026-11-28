@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Campus Bites - Online Food Ordering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Campus<span>Bites</span></div>
+        <div class="cart-summary-btn" id="openCartBtn">
+            Cart (<span id="cartCount">0</span> items) - Rs. <span id="cartTotalNav">0</span>
+        </div>
+    </header>
+
+    <div class="banner">
+        <h2>Delicious Campus Canteen Meals Delivered to Your Hostel!</h2>
+        <p>Fresh, affordable, and quick ordering for students</p>
+    </div>
+
+    <main class="container layout">
+        <!-- Menu Section -->
+        <section class="menu-section">
+            <h3>Canteen Menu</h3>
+            <div id="foodGrid" class="food-grid">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- Cart Sidebar -->
+        <aside class="cart-sidebar">
+            <h3>Your Order Cart</h3>
+            <div id="cartItemsContainer" class="cart-items">
+                <p class="empty-cart-text">Your cart is empty.</p>
+            </div>
+            <div class="order-summary-box">
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span>Rs. <span id="subtotalVal">0</span></span>
+                </div>
+                <div class="summary-line">
+                    <span>Delivery Charge:</span>
+                    <span>Rs. 20</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Grand Total:</span>
+                    <span>Rs. <span id="grandTotalVal">0</span></span>
+                </div>
+                <button id="checkoutBtn" class="checkout-btn" disabled>Place Order</button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3>Order Confirmed!</h3>
+            <p>Thank you for ordering with CampusBites.</p>
+            <p><strong>Order ID:</strong> <span id="orderIdText"></span></p>
+            <div id="modalOrderDetails"></div>
+            <p class="status-msg">Your food is being prepared at the canteen!</p>
+            <button id="closeModalBtn" class="close-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

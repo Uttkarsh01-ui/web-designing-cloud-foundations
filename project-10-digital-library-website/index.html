@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Digital E-Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="lib-header">
+        <h1>Campus Digital Library</h1>
+        <p>Open Access Academic Books, Syllabus, Lecture Notes & Lab Manuals</p>
+    </header>
+
+    <div class="search-section container">
+        <input type="text" id="libSearch" placeholder="Search resources by title, topic, or author...">
+        <div class="filter-pills" id="subjectFilterContainer">
+            <button class="pill active" onclick="setSubject('All')">All Subjects</button>
+            <button class="pill" onclick="setSubject('Web Development')">Web Development</button>
+            <button class="pill" onclick="setSubject('Cloud Computing')">Cloud Computing</button>
+            <button class="pill" onclick="setSubject('Programming in C')">Programming in C</button>
+            <button class="pill" onclick="setSubject('Data Structures')">Data Structures</button>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="resource-summary">
+            Showing <strong id="resourceCount">0</strong> learning materials
+        </div>
+        <div id="resourceGrid" class="resource-grid">
+            <!-- Resource cards injected by JS -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

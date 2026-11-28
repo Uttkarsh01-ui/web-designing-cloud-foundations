@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Management Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <h1>CampusPulse - College Events 2024</h1>
+            <p>Explore upcoming hackathons, tech fests, workshops, and sports tournaments</p>
+        </div>
+    </header>
+
+    <main class="container layout">
+        <!-- Event Listing -->
+        <section class="events-section">
+            <h2>Upcoming Campus Events</h2>
+            <div id="eventCards" class="events-grid">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- Registration Box -->
+        <aside class="reg-box">
+            <h3>Event Registration Form</h3>
+            <form id="eventRegForm">
+                <div class="form-group">
+                    <label for="eventSelect">Select Event *</label>
+                    <select id="eventSelect">
+                        <option value="">-- Choose an Event --</option>
+                    </select>
+                    <small class="error" id="errEvent"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentName">Student Full Name *</label>
+                    <input type="text" id="studentName" placeholder="e.g. Uttkarsh">
+                    <small class="error" id="errName"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="rollNo">College Roll Number *</label>
+                    <input type="text" id="rollNo" placeholder="e.g. 24CSE042">
+                    <small class="error" id="errRoll"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentEmail">College Email *</label>
+                    <input type="email" id="studentEmail" placeholder="student@college.edu">
+                    <small class="error" id="errEmail"></small>
+                </div>
+
+                <button type="submit" class="submit-reg-btn">Confirm Registration</button>
+            </form>
+
+            <div id="confirmationBanner" class="confirmation-banner" style="display:none;">
+                <h4>Registration Confirmed!</h4>
+                <p id="ticketDetails"></p>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
