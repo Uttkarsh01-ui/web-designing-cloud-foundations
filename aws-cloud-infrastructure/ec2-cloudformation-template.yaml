@@ -1,0 +1,52 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'B.Tech Cloud Foundations - AWS EC2 Web Server with Nginx & Node.js'
+
+Parameters:
+  KeyName:
+    Description: Name of an existing EC2 KeyPair to enable SSH access
+    Type: AWS::EC2::KeyPair::KeyName
+    ConstraintDescription: Must be the name of an existing EC2 KeyPair.
+
+Resources:
+  WebSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Enable HTTP and SSH access
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+
+  WebServerInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t2.micro
+      SecurityGroups:
+        - Ref: WebSecurityGroup
+      KeyName: !Ref KeyName
+      ImageId: ami-03f4878e83fed347a # Ubuntu 22.04 LTS (ap-south-1)
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          apt-get update -y
+          curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+          apt-get install -y nodejs git nginx
+          git clone https://github.com/Uttkarsh01-ui/web-designing-cloud-foundations.git /var/www/app
+          cd /var/www/app/project-16-aws-student-management-system
+          npm install
+          npm install -g pm2
+          pm2 start server.js
+          systemctl restart nginx
+
+Outputs:
+  PublicDNS:
+    Description: Public DNS Name of the EC2 Web Server
+    Value: !GetAtt WebServerInstance.PublicDnsName
+  PublicIP:
+    Description: Public IP Address of the EC2 Web Server
+    Value: !GetAtt WebServerInstance.PublicIp

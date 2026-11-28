@@ -1,0 +1,15 @@
+[Unit]
+Description=AWS EC2 Node.js Service - ec2-web-hosting
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/web-designing-cloud-foundations/project-12-aws-ec2-web-hosting
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+Environment=PORT=80
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

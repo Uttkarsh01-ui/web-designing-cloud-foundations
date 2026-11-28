@@ -1,0 +1,15 @@
+[Unit]
+Description=AWS EC2 Node.js Service - student-management
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/web-designing-cloud-foundations/project-16-aws-student-management-system
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+Environment=PORT=4000
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

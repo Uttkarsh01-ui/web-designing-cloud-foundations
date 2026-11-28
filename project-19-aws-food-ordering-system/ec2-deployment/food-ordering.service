@@ -1,0 +1,15 @@
+[Unit]
+Description=AWS EC2 Node.js Service - food-ordering
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/web-designing-cloud-foundations/project-19-aws-food-ordering-system
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+Environment=PORT=4003
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
